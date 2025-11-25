@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My First JS Site</title>
+  <meta name="description" content="Vanilla JSで作ったモダンな1ページサイトテンプレ" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+  <!-- 背景のふわふわブロブ -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true"></span>
+        <span>MySite</span>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#projects">Projects</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <button id="themeBtn" class="btn ghost" aria-label="toggle theme">🌙</button>
+        <button id="menuBtn" class="btn ghost mobile-only" aria-label="open menu">☰</button>
+        <a class="btn primary" href="#contact">相談する</a>
+      </div>
+    </div>
+
+    <!-- モバイルメニュー -->
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="#features">Features</a>
+      <a href="#projects">Projects</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-text reveal">
+        <div class="pill">🚀 Vanilla JS Portfolio</div>
+        <h1>
+          ちゃんと“いい感じ”な<br>
+          JSサイト、作ろう。
+        </h1>
+        <p class="sub">
+          フレームワークなしでも、レイアウト・動き・体験はここまで作れる。
+          このテンプレを土台に育ててこ。
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn primary" href="#projects">作品を見る</a>
+          <button id="copyBtn" class="btn ghost" type="button">URLコピー</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num" data-count="12">0</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="98">0</div>
+            <div class="stat-label">Lighthouse</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="3">0</div>
+            <div class="stat-label">Years</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="card-head">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <div class="card-title">My First JS Site</div>
+            <div class="muted">Smooth / Fast / Simple</div>
+          </div>
+        </div>
+
+        <div class="meter">
+          <div class="meter-row">
+            <span>Build</span><span id="m1">0%</span>
+          </div>
+          <div class="bar"><i data-bar="90"></i></div>
+
+          <div class="meter-row">
+            <span>Design</span><span id="m2">0%</span>
+          </div>
+          <div class="bar"><i data-bar="80"></i></div>
+
+          <div class="meter-row">
+            <span>Deploy</span><span id="m3">0%</span>
+          </div>
+          <div class="bar"><i data-bar="70"></i></div>
+        </div>
+
+        <div class="chip-row">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">No Library</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section container">
+      <div class="section-head reveal">
+        <h2>Features</h2>
+        <p class="muted">カードはJSで自動生成。ボタンで増やせる。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <button id="addFeatureBtn" class="btn ghost" type="button">＋カード追加</button>
+        <button id="shuffleBtn" class="btn ghost" type="button">シャッフル</button>
+      </div>
+
+      <div id="featureGrid" class="grid reveal" aria-live="polite"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <div class="section-head reveal">
+        <h2>Projects</h2>
+        <p class="muted">フィルターで絞り込みできる。ポートフォリオ用。</p>
+      </div>
+
+      <div id="filterRow" class="filter-row reveal" role="tablist" aria-label="Project filters"></div>
+
+      <div id="projectGrid" class="grid reveal"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section container">
+      <div class="section-head reveal">
+        <h2>FAQ</h2>
+        <p class="muted">アコーディオンもJSで。</p>
+      </div>
+
+      <div id="faqList" class="faq reveal"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <div class="section-head reveal">
+        <h2>Contact</h2>
+        <p class="muted">簡易バリデーション＋トースト通知。</p>
+      </div>
+
+      <form id="contactForm" class="form reveal" novalidate>
+        <label class="field">
+          <span>お名前</span>
+          <input name="name" autocomplete="name" required minlength="2" placeholder="山田 太郎" />
+          <small class="error"></small>
+        </label>
+        <label class="field">
+          <span>メール</span>
+          <input name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          <small class="error"></small>
+        </label>
+        <label class="field full">
+          <span>内容</span>
+          <textarea name="message" required minlength="10" placeholder="相談内容をどうぞ"></textarea>
+          <small class="error"></small>
+        </label>
+        <div class="form-actions full">
+          <button class="btn primary" type="submit">送信</button>
+          <p class="muted small">※デモなので実送信はしないよ</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div>© <span id="year"></span> MySite</div>
+    <div class="muted small">Built with Vanilla JS.</div>
+  </footer>
+
+  <!-- トースト -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
